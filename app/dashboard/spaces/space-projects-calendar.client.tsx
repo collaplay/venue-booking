@@ -189,7 +189,7 @@ function DayCellContent({
     );
   }
   return (
-    <div className="p-2 flex flex-col gap-1.5 min-h-12">
+    <div className="group p-2 flex flex-col gap-1.5 min-h-12">
       {projects.map((project) => (
         <ProjectBadgeLink
           key={project.id}
@@ -202,6 +202,14 @@ function DayCellContent({
           spaceBorderColors={spaceBorderColors}
         />
       ))}
+      {/* 已有活動的日期也能再加一個不同時段的專案；滑過或鍵盤聚焦時才顯示 */}
+      <Link
+        href={`/dashboard/projects/new?date=${dateKey}&spaceId=${contextSpaceId ?? ""}`}
+        className="self-center inline-flex items-center rounded-full bg-primary text-primary-foreground px-2 py-1 text-[10px] font-medium whitespace-nowrap shadow-sm opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+        aria-label={`新增專案：${dateKey}`}
+      >
+        + 新增專案
+      </Link>
     </div>
   );
 }
