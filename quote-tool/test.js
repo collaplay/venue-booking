@@ -21,12 +21,14 @@ assert.strictEqual(p({ space: 'bar', date: '2026-08-11', start: '14:00', end: '1
 // 酒吧 09:00 開始：09–10 人事費 2 塊
 assert.strictEqual(p({ space: 'bar', date: '2026-08-11', start: '09:00', end: '12:00' }), 3000 + 2 * 500);
 // manual 空間不算價
-assert.strictEqual(standardPrice({ space: 'lounge', date: '2026-08-11', start: '10:00', end: '12:00' }, CFG), null);
+assert.strictEqual(standardPrice({ space: 'cafe', date: '2026-08-11', start: '10:00', end: '12:00' }, CFG), null);
+// 交誼廳與教室同價：平日 A 方案 2 小時 3,000
+assert.strictEqual(p({ space: 'lounge', plan: 'A', date: '2026-08-11', start: '10:00', end: '12:00' }), 3000);
 
 // 合計：覆寫價、8 折、加購、預設 50% 訂金、含稅拆分
 const t = totals({
   lines: [{ space: 'workshop', plan: 'A', date: '2026-08-11', start: '13:00', end: '16:00', override: '' },
-          { space: 'lounge', override: '2000' }],
+          { space: 'cafe', override: '2000' }],
   addons: [{ qty: 2, unit: 1200 }],
   discount: 80, depositManual: '',
 }, CFG);
