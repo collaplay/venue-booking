@@ -22,7 +22,7 @@ const CONFIG = {
     { id: 'workshop', zh: '4F 多功能教室', en: '4F Workshop Room', rule: 'hall' },
     { id: 'event', zh: '5F 展演空間', en: '5F Event Hall', rule: 'hall' },
     { id: 'bar', zh: '4F Tik & Sip 葡萄酒吧', en: '4F Tik & Sip Wine Bar', rule: 'photo' },
-    { id: 'lounge', zh: '4F 交誼廳', en: '4F Social Lounge', rule: 'manual' },
+    { id: 'lounge', zh: '4F 交誼廳', en: '4F Social Lounge', rule: 'hall' }, // 一般場租與多功能教室同價（2026-12-24 Melissa）；場地實驗企劃不帶入標準價即可
     { id: 'podcast', zh: '4F Podcast 錄音室', en: '4F Podcast Studio', rule: 'manual' },
     { id: 'media', zh: '4F 播映室', en: '4F Media Room', rule: 'manual' },
     { id: 'cafe', zh: '3F 社群咖啡館', en: '3F Community Café', rule: 'manual' }, // 官網無英文名，暫定

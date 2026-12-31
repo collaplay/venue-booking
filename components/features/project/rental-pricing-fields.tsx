@@ -65,7 +65,7 @@ export function RentalPricingFields(props: Props) {
           name={`${prefix}pricePlan`}
           render={({ field }) => (
             <FormItem>
-              <FormLabel>計價方案（教室／展演廳）</FormLabel>
+              <FormLabel>計價方案（教室／展演廳／交誼廳）</FormLabel>
               <FormControl>
                 <select
                   {...field}

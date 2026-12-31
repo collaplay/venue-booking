@@ -3,14 +3,15 @@ import assert from "assert";
 import { projectToQuote } from "./prefill";
 import { applyDiscount, rentalStandardPrice } from "./standard-price";
 
-// 標準價：平日教室 A 方案 3 小時＝3,800；跨日每天各算；交誼廳沒有標準價
+// 標準價：平日教室 A 方案 3 小時＝3,800；跨日每天各算；咖啡館沒有標準價
 const classroom = { spaceIds: ["4f-multipurpose-room-1", "4f-multipurpose-room-2"], date: "2026-08-11", endDate: null, startTime: "13:00", endTime: "16:00" };
 assert.strictEqual(rentalStandardPrice(classroom)!.amount, 3800); // 舊的教室 1、2 只算一間
 assert.strictEqual(rentalStandardPrice({ ...classroom, endDate: "2026-08-12" })!.amount, 7600);
 assert.strictEqual(rentalStandardPrice({ ...classroom, pricePlan: "B" })!.amount, 5500 + 2 * 400);
-const mixed = rentalStandardPrice({ ...classroom, spaceIds: ["5f-exhibition-hall", "4f-event-lounge"], date: "2026-10-10", endTime: "18:00" })!;
+const mixed = rentalStandardPrice({ ...classroom, spaceIds: ["5f-exhibition-hall", "3f-community-cafe"], date: "2026-10-10", endTime: "18:00" })!;
 assert.strictEqual(mixed.amount, 5000 + 2 * 500);
-assert.deepStrictEqual(mixed.noPrice, ["4f-event-lounge"]);
+assert.deepStrictEqual(mixed.noPrice, ["3f-community-cafe"]);
+assert.strictEqual(rentalStandardPrice({ ...classroom, spaceIds: ["4f-event-lounge"] })!.amount, 3800); // 交誼廳與教室同價
 assert.strictEqual(rentalStandardPrice({ ...classroom, date: "" }), null);
 assert.strictEqual(applyDiscount(3800, 85), 3230);
 assert.strictEqual(applyDiscount(3800, null), 3800);
