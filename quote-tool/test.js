@@ -16,8 +16,12 @@ assert.strictEqual(p({ space: 'event', plan: 'A', date: '2026-10-09', holiday: t
 assert.strictEqual(p({ space: 'workshop', plan: 'A', date: '2026-08-11', start: '07:00', end: '11:00' }), 3000 + 4 * 400 + 4 * 500);
 // 酒吧攝影 3 小時非營業：2×1500 + 1000
 assert.strictEqual(p({ space: 'bar', date: '2026-08-11', start: '10:00', end: '13:00' }), 4000);
-// 酒吧跨 16:00：非營業 2h 3000 + 營業 1h 3000
-assert.strictEqual(p({ space: 'bar', date: '2026-08-11', start: '14:00', end: '17:00' }), 6000);
+// 酒吧跨 15:30：非營業 1.5h 算 2 小時 3000 + 營業 1.5h 算 2 小時 6000
+assert.strictEqual(p({ space: 'bar', date: '2026-08-11', start: '14:00', end: '17:00' }), 9000);
+// 不滿 1 小時算 1 小時：非營業 2.5h 算 3 小時＝3000 + 1000；剛好 15:30 結束不算營業時段
+assert.strictEqual(p({ space: 'bar', date: '2026-08-11', start: '13:00', end: '15:30' }), 4000);
+// 13:30–16:30：非營業 2h 3000 + 營業 1h 3000
+assert.strictEqual(p({ space: 'bar', date: '2026-08-11', start: '13:30', end: '16:30' }), 6000);
 // 酒吧 09:00 開始：09–10 人事費 2 塊
 assert.strictEqual(p({ space: 'bar', date: '2026-08-11', start: '09:00', end: '12:00' }), 3000 + 2 * 500);
 // manual 空間不算價

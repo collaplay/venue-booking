@@ -37,7 +37,7 @@ const CONFIG = {
     baseMin: { weekday: 120, weekend: 240 },
     otPer30: { weekday: 400, weekend: 500 },
   },
-  photo: { nonBizPerHour: 1500, minHours: 2, extraPerHour: 1000, bizPerHour: 3000, bizStart: '16:00', open: '10:00' },
+  photo: { nonBizPerHour: 1500, minHours: 2, extraPerHour: 1000, bizPerHour: 3000, bizStart: '15:30', open: '10:00' }, // 15:30–16:00 是酒吧開班時間，算營業時段（2026-12-27 Melissa）
   openHours: ['09:00', '22:00'], // 這段時間外收人事費
   afterHoursPer30: 500,
 

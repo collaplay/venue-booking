@@ -33,6 +33,7 @@ function standardPrice(line, cfg) {
     }
   } else if (space.rule === 'photo') {
     const p = cfg.photo, open = toMin(p.open), biz = toMin(p.bizStart);
+    // 兩個時段各自以小時計，不滿 1 小時算 1 小時
     const nonBizH = Math.ceil(overlap(s, e, open, biz) / 60);
     const bizH = Math.ceil(overlap(s, e, biz, 24 * 60) / 60);
     if (nonBizH) {
@@ -46,7 +47,7 @@ function standardPrice(line, cfg) {
       zh.push(`營業時段 ${bizH} 小時 $${fmt(p.bizPerHour)}`);
       en.push(`during opening hours ${bizH} hrs @ $${fmt(p.bizPerHour)}`);
     }
-    // 酒吧 10:00 前使用收人事費；16:00 後是營業時段，不另收
+    // 酒吧 10:00 前使用收人事費；15:30 後是營業時段，不另收
     const early = Math.ceil(overlap(s, e, 0, open) / 30);
     if (early) {
       amount += early * cfg.afterHoursPer30;
